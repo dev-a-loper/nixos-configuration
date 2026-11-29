@@ -10,6 +10,9 @@ in
     enable = true;
     setSocketVariable = true;
   };
+  # RootlessKit binds published ports on the host as the plain user: lower the
+  # privileged-port threshold so 80/443 can be bound (0-79 stay root-only).
+  boot.kernel.sysctl."net.ipv4.ip_unprivileged_port_start" = 80;
 
   virtualisation.docker.daemon.settings.data-root = "/var/lib/d22";
   virtualisation.libvirtd = {
