@@ -26,6 +26,12 @@ in
     ANTHROPIC_DEFAULT_HAIKU_MODEL = remoteSmallModel;
     ANTHROPIC_DEFAULT_SONNET_MODEL = remoteModel;
     ANTHROPIC_DEFAULT_OPUS_MODEL = remoteModel;
+    "CLAUDE_CODE_AUTO_COMPACT_WINDOW"= "1000000";
+    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC"= 1;
+    "DISABLE_TELEMETRY"= "1";
+    "CLAUDE_CODE_SIMPLE_SYSTEM_PROMPT"= "0";
+    "CLAUDE_CODE_MAX_CONTEXT_TOKENS"= "1000000";
+    "API_TIMEOUT_MS"= "3000000";
     # consumed by opencode.json's {env:...} substitution
     OPENCODE_MODEL = "zai-anthropic/${remoteModel}";
   };
