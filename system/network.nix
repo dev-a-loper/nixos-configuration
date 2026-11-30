@@ -29,6 +29,10 @@ in
     5900
     8443
     8080
+    # rootless docker: its published ports are plain local listeners, so
+    # unlike rootful docker (own forwarding rules) they need opening here
+    80
+    443
   ];
   networking.firewall.allowedUDPPorts = [
     3080
@@ -36,6 +40,7 @@ in
     5900
     8443
     8080
+    443 # http/3 (same webserver)
   ];
 
   networking.nftables.enable = true;
