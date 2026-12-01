@@ -49,8 +49,9 @@ services.chproxy = {
 The module provides the `chproxy` unit, `/etc/chproxy/{settings,<template>}.json`,
 the CLI and sing-box on PATH, and — on by default when `services.tailscale`
 is — the escape that keeps tailscale alive through a tunnel
-(`services.chproxy.escape.tailscale`). Turn on `services.chproxy.ipv4Only`
-when a template has a tunnel: they policy-route IPv4 only, so any IPv6 path
-would bypass them.
+(`services.chproxy.escape.tailscale`). A tunnel switches IPv6 OFF for as long
+as it is up: v6 is never carried, and nothing v6 can leave around the tunnel
+either (every v6 destination is `unreachable`). `services.chproxy.ipv4Only`
+additionally turns IPv6 off system-wide.
 
 `./example` is a minimal, buildable reference (`nixos-rebuild build --flake .#example`).

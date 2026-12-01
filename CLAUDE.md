@@ -185,7 +185,10 @@ Hardware config goes in `vars/hardware-configuration.nix`.
   plus `list`, `status`, `daemon`, `compose` (debug dry-run). `chproxy <name>`
   is a legacy alias for `use <name>`.
 - Tunnel mechanics (full story in the header of `chproxy/chproxy`):
-  system traffic → `lookup <table>`; the template's `bypass` ranges AND
+  system traffic → `lookup <table>`, and IPv6 is OFF while a tunnel is up —
+  never carried, every v6 destination `unreachable`, so it cannot leave around
+  the tunnel either (the `ipv4Only` sysctls alone don't hold: NetworkManager
+  re-enables v6 per device); the template's `bypass` ranges AND
   everything sing-box itself opens stay on the main table — the latter purely
   on the fwmark (`x-chproxy.<kind>.fwmark` = `route.default_mark`), wg-quick
   style; no carrier endpoint IP is ever special-cased. The escape is

@@ -41,6 +41,20 @@
 # re-applies them per state on every start. `chproxy use …` restarts the
 # service (and thus the tunnels); toggles apply live when possible.
 #
+# IPv6 is OFF while a tunnel is up. The tunnels carry IPv4 only, and the host
+# may hold v6 addresses anyway — NetworkManager sets disable_ipv6 back to 0 on
+# every device it activates, whatever services.chproxy.ipv4Only asked for — so
+# left alone, v6 would simply leave AROUND the tunnel, from the ISP (sites
+# then see two countries). It is not carried through the tunnel either: for
+# as long as the tunnel is up, every v6 destination is `unreachable` — the
+# same catch-all @2000, with an `unreachable` default standing in for the
+# tunnel route in that table — so nothing v6 leaves the host at all.
+# Unreachable rather than blackhole on purpose: the kernel answers at once
+# and an app's happy-eyeballs moves on to v4; a blackhole would cost it a
+# connect timeout per try. Link-local stays on main (a rule @900) so the
+# router's own fe80 address and NDP-reachable hosts keep working. `off`
+# removes all of it with the rest.
+#
 # fwmark conventions: fwmark (520 by default) is the sing-box INSTANCE
 # identity — the template renders it as route.default_mark, sing-box marks its
 # own dials (carrier underlays, DNS, everything it opens), and the @900 fwmark
@@ -377,6 +391,11 @@ tunnel_apply() {
     mapfile -t cidrs < <(tunnel_bypass "$tfile" "$kind")
 
     as_root ip route replace default dev "$iface" table "$table"
+    # IPv6 goes OFF for as long as the tunnel is up (see header): nothing in
+    # the table for it but an `unreachable` default, and link-local keeps
+    # main. The rule that sends v6 there is added last, with the v4 catch-all.
+    as_root ip -6 route replace unreachable default table "$table"
+    as_root ip -6 rule add to fe80::/10 lookup main priority 900 2>/dev/null || true
     local cidr
     for cidr in "${cidrs[@]}"; do
         as_root ip rule add to "$cidr" lookup main priority 900 2>/dev/null || true
@@ -390,6 +409,7 @@ tunnel_apply() {
     fi
     escape_rules add marks
     as_root ip rule add lookup "$table" priority 2000 2>/dev/null || true
+    as_root ip -6 rule add lookup "$table" priority 2000 2>/dev/null || true
 
     case "$kind" in
         tun) TUN_UP=1; TUN_TABLE=$table; TUN_FWMARK=$fwmark; TUN_IFACE=$iface; TUN_CIDRS=("${cidrs[@]}") ;;
@@ -422,6 +442,10 @@ tunnel_teardown() {
     command -v resolvconf >/dev/null 2>&1 \
         && as_root resolvconf -d "$iface" 2>/dev/null || true
     as_root ip route del default dev "$iface" table "$table" 2>/dev/null || true
+    # …and the IPv6 switch-off, in both of its pieces
+    as_root ip -6 rule del lookup "$table" priority 2000 2>/dev/null || true
+    as_root ip -6 rule del to fe80::/10 lookup main priority 900 2>/dev/null || true
+    as_root ip -6 route del unreachable default table "$table" 2>/dev/null || true
     local cidr
     for cidr in "${cidrs[@]}"; do
         as_root ip rule del to "$cidr" lookup main priority 900 2>/dev/null || true
@@ -699,9 +723,12 @@ cmd_status() {
         fi
     done
     # the whole block a tunnel installs: bypass + escape routes + fwmarks @900,
-    # the catch-all @2000
+    # the catch-all @2000 — and, in v6, the switch-off: link-local keeps main,
+    # everything else lands on the table's `unreachable` default
     ip rule show 2>/dev/null | grep -E '^(900|2000):' \
         | sed -E 's/^([0-9]+):[[:space:]]+from all /\1: /; s/^/    rule: /' || true
+    ip -6 rule show 2>/dev/null | grep -E '^(900|2000):' \
+        | sed -E 's/^([0-9]+):[[:space:]]+from all /\1: /; s/^/    v6 off: /' || true
     systemctl status "$SVC" --no-pager 2>/dev/null | sed -n '1,5p' || true
 }
 
