@@ -358,6 +358,26 @@
         "type": "github"
       }
     },
+    "praytimes": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796569678,
+        "narHash": "sha256-/QUXYuGjnlqRpdNJR2AAVWYC7NfV4ywBWX+4bLlovB4=",
+        "owner": "dev-a-loper",
+        "repo": "praytimesrs",
+        "rev": "4e96775d2634982379117c5b040397e1632cb924",
+        "type": "github"
+      },
+      "original": {
+        "owner": "dev-a-loper",
+        "repo": "praytimesrs",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "HyprQuickFrame": "HyprQuickFrame",
@@ -370,6 +390,7 @@
         "nixpkgs": "nixpkgs_3",
         "nixvim": "nixvim",
         "nur": "nur",
+        "praytimes": "praytimes",
         "unstable": "unstable"
       }
     },

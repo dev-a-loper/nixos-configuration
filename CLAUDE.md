@@ -85,7 +85,7 @@ flake.nix                      # Central orchestrator, defines all systems
 │       ├── agentic.nix       # Agentic AI assistant
 │       └── ...               # navigation, ui, terminal, treesitter, comment, gitsigns, options
 │
-└── praytimes/                # Islamic prayer times service
+└── praytimes/                # Islamic prayer times: config + user service (kit from the `praytimes` flake)
 ```
 
 ### Flake Special Arguments
@@ -94,6 +94,7 @@ The flake passes these to all modules via `specialArgs`:
 - `unstable` - Unstable nixpkgs import with unfree enabled
 - `hardware-configuration` - From `./vars/hardware-configuration.nix`
 - `chproxy` - The `./chproxy` flake (as a `path:` input) — `chproxy.nixosModules.default`, `chproxy.packages`
+- `praytimes` - `github:dev-a-loper/praytimesrs` (fork of BaseMax/PrayTimesRust, its own flake) — `praytimes.packages.<system>.praytimes-kit`, built there from its `Cargo.lock`; `praytimes/` only writes the config and runs the service
 
 Secrets are injected via `config.userConfiguration.secrets` (defined in `system/userInfo.nix`).
 

@@ -34,6 +34,14 @@
       url = "path:./chproxy";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # praytimes-kit (prayer times CLI + daemon): the fork of
+    # BaseMax/PrayTimesRust, its own flake. praytimes/ only writes the config
+    # and runs the service.
+    praytimes = {
+      url = "github:dev-a-loper/praytimesrs";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
   nixConfig = {
     extra-substituters = [

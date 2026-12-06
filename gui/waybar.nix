@@ -2,6 +2,7 @@
   config,
   pkgs,
   lib,
+  praytimes,
   ...
 }:
 let
@@ -10,6 +11,7 @@ let
   );
   userName = config.userConfiguration.name;
   enablePraytimes = config.userConfiguration.enablePraytimes;
+  praytimes-kit = praytimes.packages.${pkgs.stdenv.hostPlatform.system}.praytimes-kit;
 
   baseModulesLaptop = [
     "hyprland/window"
@@ -206,7 +208,7 @@ in
         })
         // (lib.optionalAttrs enablePraytimes {
           "custom/prayer-times" = {
-            exec = "${pkgs.praytimes-kit}/bin/praytimes-kit next --config ${pkgs.praytimes-config}/etc/praytimes/praytimes.json";
+            exec = "${praytimes-kit}/bin/praytimes-kit next --config ${pkgs.praytimes-config}/etc/praytimes/praytimes.json";
             interval = 10;
           };
         })
