@@ -12,7 +12,6 @@ let
     text = secrets.awg-config;
     destination = "/awg.conf";
   };
-  slipstream = (pkgs.callPackage ./slipstream.nix { });
   paqet = (pkgs.callPackage ./paqet.nix { });
 in
 {
@@ -106,7 +105,6 @@ in
   };
 
   environment.systemPackages = [
-    slipstream
     pkgs.dig
     paqet
     pkgs.conntrack-tools

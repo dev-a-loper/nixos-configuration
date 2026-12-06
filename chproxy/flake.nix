@@ -1,7 +1,7 @@
 {
   description = "chproxy — sing-box switcher: templates + carriers, tunneling decoupled (package + NixOS module)";
 
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
   outputs =
     { self, nixpkgs }:

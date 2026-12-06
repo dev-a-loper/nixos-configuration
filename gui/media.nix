@@ -11,7 +11,7 @@
     ffmpeg-full
     vlc
     mpv
-    popcorntime
+    # popcorntime
     unstable.yt-dlp
     unstable.yt-dlg
   ];

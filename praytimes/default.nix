@@ -69,6 +69,14 @@ lib.mkIf enablePraytimes {
     praytimes-config = configFile;
 
     praytimes-kit = (
+      let
+        src = pkgs.fetchFromGitHub {
+          owner = "basemax";
+          repo = "praytimesrust";
+          rev = "1fc8e65679736b422b614f3470b0a97f6df5053a";
+          sha256 = "sha256-mi3RS+7cv5mTLxMkJtOFd6OtVAxFLt1LkhsKgTYlLmM=";
+        };
+      in
       (pkgs.makeRustPlatform {
         inherit (fenix.packages.x86_64-linux.stable) cargo rustc;
       }).buildRustPackage
@@ -76,14 +84,16 @@ lib.mkIf enablePraytimes {
           pname = "praytimes-kit";
           version = "1.1.0";
 
-          src = pkgs.fetchFromGitHub {
-            owner = "basemax";
-            repo = "praytimesrust";
-            rev = "1fc8e65679736b422b614f3470b0a97f6df5053a";
-            sha256 = "sha256-mi3RS+7cv5mTLxMkJtOFd6OtVAxFLt1LkhsKgTYlLmM=";
-          };
+          inherit src;
 
-          cargoHash = "sha256-VURaHe07+9RMCUXK1PkP60jIpnJDS0ZLyViyrIZ0/1o=";
+          # Not `cargoHash`: that vendors the crates with nixpkgs'
+          # fetch-cargo-vendor-util, which hardcodes a 2s connect timeout, and
+          # urllib3 counts the TLS handshake against it. A handshake costs
+          # 1-1.5s through the sing-box tunnel here (more mid-rebuild), so it
+          # kept failing with `Read timed out. (read timeout=2)`. `cargoLock`
+          # fetches each crate with plain curl instead (15s connect timeout,
+          # retries).
+          cargoLock.lockFile = "${src}/Cargo.lock";
 
           meta = with pkgs.lib; {
             description = "A rust based praytimes calculator";

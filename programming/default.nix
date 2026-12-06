@@ -74,7 +74,12 @@ in
     mdbook
     mdbook-d2
     mdbook-pdf
-    mdbook-pandoc
+    # 0.11.1's snapshot tests don't match pandoc 3.11 (the pairing both
+    # nixpkgs channels ship), so Hydra never caches it and a local build dies
+    # in checkPhase. 53/59 tests pass; the diffs are cosmetic pandoc-writer
+    # changes (line-break style, a LaTeX table preamble line). Drop once
+    # nixpkgs ships an mdbook-pandoc that matches its pandoc again.
+    (mdbook-pandoc.overrideAttrs (old: { doCheck = false; }))
     d2
     nixfmt-tree
     (pkgs.fenix.stable.withComponents [

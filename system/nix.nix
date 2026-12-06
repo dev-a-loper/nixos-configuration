@@ -12,7 +12,7 @@ in
     nixpkgs.overlays = [ (self: super: { fcitx-engines = pkgs.fcitx5; }) ];
     home.stateVersion = "22.11";
   };
-  nix.settings.experimental-features = "nix-command flakes";
+  nix.settings.experimental-features = ["nix-command" "flakes"];
   nixpkgs.config.packageOverrides = pkgs: {
     nur = import nur {
       inherit pkgs;
