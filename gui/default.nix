@@ -137,11 +137,16 @@ in
       # Placeholders: %f = full path, %n = filename, %d = directory, %t = timestamp
       postSaveHook = ""
     '';
-    home.file.".config/hypr/hyprland.conf".text =
-      (import ./hyprland-config.nix {
+    # Hyprland writes an example config here whenever it starts without one (e.g. before
+    # the Home Manager activation has run), and Home Manager aborts the WHOLE activation
+    # on that collision instead of replacing it
+    home.file.".config/hypr/hyprland.lua" = {
+      force = true;
+      text = (import ./hyprland-config.nix {
         pkgs = pkgs;
         config = config;
       }).text;
+    };
     home.file.".config/hypr/hyprpaper.conf".text = ''
       preload = ~/.background-image
       wallpaper = eDP-1,~/.background-image

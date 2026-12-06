@@ -57,11 +57,11 @@ flake.nix                      # Central orchestrator, defines all systems
 │
 ├── gui/                      # Hyprland/Wayland desktop
 │   ├── default.nix           # GUI aggregator (Hyprland, SDDM, fonts, packages, home-manager)
-│   ├── hyprland-config.nix   # Hyprland WM config, keybindings, window rules
+│   ├── hyprland-config.nix   # Hyprland WM config in Lua (~/.config/hypr/hyprland.lua): keybindings, window rules, ensure-class helper
 │   ├── waybar.nix            # Status bar
 │   ├── firefox.nix           # Firefox settings
 │   ├── media.nix             # Media applications
-│   └── Custom shell apps: notitrans-{fa,en,dict}, search-select, ensure-class-hyprland
+│   └── Custom shell apps: notitrans-{fa,en,dict}, search-select
 │
 ├── chproxy/                   # chproxy — its OWN flake (path: input)
 │   ├── flake.nix              # packages.{chproxy,sing-box-extended}, nixosModules.default
@@ -241,4 +241,3 @@ Many utilities use `writeShellApplication`:
 - `gui/notitrans-en.nix` - Translate selected text to English
 - `gui/notitrans-dict.nix` - Dictionary lookup
 - `gui/search-select.nix` - Search selected text in Firefox
-- `gui/ensure-class-hyprland.nix` - Force a Hyprland window to run with a specific class
