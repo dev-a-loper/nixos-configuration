@@ -32,6 +32,8 @@ in
     CLAUDE_CODE_SIMPLE_SYSTEM_PROMPT= "0";
     CLAUDE_CODE_MAX_CONTEXT_TOKENS= "1000000";
     API_TIMEOUT_MS= "3000000";
+    CLAUDE_CODE_AUTO_MODE_SERVER = "0";
+    # Ehsan's WARP, and his socks inbound lives on :3080 instead of :1080.
     # consumed by opencode.json's {env:...} substitution
     OPENCODE_MODEL = "zai-anthropic/${remoteModel}";
   };
