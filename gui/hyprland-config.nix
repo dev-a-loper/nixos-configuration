@@ -345,17 +345,6 @@ in
     -- hl.window_rule({ match = { float = false, workspace = "f[1]s[false]" }, rounding = 0 })
 
 
-    --------------------
-    ---- XWAYLAND ----
-    --------------------
-
-    -- Old syntax, inactive, not ported:
-    -- windowrulev2=move 0 0,class:(flameshot),title:(flameshot)
-    -- windowrulev2=pin,class:(flameshot),title:(flameshot)
-    -- windowrulev2=fullscreenstate,class:(flameshot),title:(flameshot)
-    -- windowrulev2=float,class:(flameshot),title:(flameshot)
-
-
     ----------------------------
     ---- ENVIRONMENT VARIABLES ----
     ----------------------------

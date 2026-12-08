@@ -65,12 +65,6 @@ in
 
   home-manager.users.${userName} = {
 
-    services.flameshot.enable = true;
-    services.flameshot.settings = {
-      General = {
-        useGrimAdapter = true;
-      };
-    };
     home.pointerCursor = {
       enable = true;
       package = pkgs.vanilla-dmz;
@@ -216,7 +210,6 @@ in
     wvkbd
     pavucontrol
     gimp
-    moonlight-qt
     wayvnc
 
   ];
@@ -231,15 +224,5 @@ in
       fcitx5-gtk
       HyprQuickFrame
     ];
-  };
-
-  services.sunshine = {
-    enable = true;
-    autoStart = true;
-    capSysAdmin = true;
-    openFirewall = true;
-    settings = {
-      capture = "wlr";
-    };
   };
 }
