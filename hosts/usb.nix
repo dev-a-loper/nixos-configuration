@@ -13,7 +13,7 @@
     disko.nixosModules.disko
   ];
 
-  specialisation.hidpi.configuration = import ./hidpi.nix { inherit pkgs; };
+  specialisation.hidpi.configuration = import ./hidpi.nix;
   nix.gc.options = lib.mkForce "--delete-older-than 7d";
   boot.loader.grub.useOSProber = lib.mkForce false;
   services.xserver.desktopManager.xfce.enable = lib.mkForce false;
