@@ -147,10 +147,14 @@ in
         config = config;
       }).text;
     };
+    # hyprpaper 0.8+ syntax; the old preload / `wallpaper = monitor,path` lines are silently ignored.
+    # An empty monitor makes it the fallback for every output.
     home.file.".config/hypr/hyprpaper.conf".text = ''
-      preload = ~/.background-image
-      wallpaper = eDP-1,~/.background-image
-      wallpaper = HDMI-A-1,~/.background-image
+      splash = false
+      wallpaper {
+          monitor =
+          path = ~/.background-image
+      }
     '';
     home.file.aiderConfig = {
       target = ".config/aichat/config.yaml";
